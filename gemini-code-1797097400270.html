@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Pay | Billetera para Trabajadores Independientes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-segment="independientes">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de opciones inclusivas -->
+  <div class="a11y-toolbar" role="region" aria-label="Preferencias visuales">
+    <div class="a11y-container">
+      <span><strong>Perfil activo:</strong> Trabajadores Independientes (Gestión Freelance)</span>
+      <div class="a11y-controls">
+        <button type="button" class="btn-a11y" id="toggle-text-size" aria-pressed="false">A+ Texto grande</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado y Navegación Enfocada -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand" aria-label="Conecta Pay Inicio">
+        <div class="brand-logo" aria-hidden="true">CP</div>
+        <div class="brand-text">
+          <h1>Conecta Pay</h1>
+          <span>Finanzas diarias simples y seguras</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar perfil de usuario">
+        <a href="index.html" class="nav-link">1. Estudiantes</a>
+        <a href="independientes.html" class="nav-link" aria-current="page">2. Independientes</a>
+        <a href="accesible.html" class="nav-link">3. Modo Guiado</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="system-status-bar" role="status" aria-live="polite">
+      <div class="status-indicator">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="system-status-text">Panel profesional activo · Cifras simuladas en Soles (S/)</span>
+      </div>
+      <span class="ai-badge">IA Clasificadora: Activa</span>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Funcionalidad 1: Panel de saldo disponible e ingresos -->
+      <section class="card balance-card col-12" aria-labelledby="titulo-panel-freelance">
+        <div class="flex-between">
+          <div>
+            <h2 id="titulo-panel-freelance" class="card-title">Saldo disponible para retiro</h2>
+            <p class="balance-amount" id="freelance-balance">S/ 3,450.00</p>
+          </div>
+          <div>
+            <button type="button" id="btn-simulate-payout" class="btn btn-primary">Registrar nuevo cobro de cliente</button>
+          </div>
+        </div>
+        <div class="balance-meta">
+          <span><strong>Ingresos cobrados (Mes):</strong> <span id="freelance-total-income">S/ 4,200.00</span></span>
+          <span><strong>Facturas pendientes de cobro:</strong> <span id="freelance-pending-income">S/ 1,350.00</span></span>
+          <span><strong>Reserva sugerida impuestos (8%):</strong> <span id="freelance-tax-reserve">S/ 336.00</span></span>
+        </div>
+      </section>
+
+      <!-- Formulario de registro rápido (Revelación progresiva) -->
+      <section id="new-invoice-card" class="card col-12 hidden" aria-labelledby="titulo-nuevo-cobro">
+        <div class="card-header">
+          <h2 id="titulo-nuevo-cobro" class="card-title">Registrar ingreso profesional</h2>
+          <button type="button" id="close-invoice-card" class="btn btn-outline btn-sm">Cerrar</button>
+        </div>
+        <form id="freelance-income-form" class="form-row" novalidate>
+          <div class="form-group">
+            <label for="client-name" class="form-label">Nombre del cliente o empresa</label>
+            <input type="text" id="client-name" class="form-control" placeholder="Ej. Estudio Lima Diseño SAC" required>
+          </div>
+          <div class="form-group">
+            <label for="service-desc" class="form-label">Servicio prestado</label>
+            <input type="text" id="service-desc" class="form-control" placeholder="Ej. Rediseño UX Landing Page" required>
+          </div>
+          <div class="form-group">
+            <label for="service-amount" class="form-label">Monto (S/)</label>
+            <input type="number" id="service-amount" class="form-control" min="10" step="10" placeholder="850" required>
+          </div>
+          <div class="form-group">
+            <label for="service-status" class="form-label">Estado inicial</label>
+            <select id="service-status" class="form-control">
+              <option value="Cobrado">Cobrado</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En revisión">En revisión</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Guardar registro</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Funcionalidad 2 y 3: Historial por cliente y Seguimiento del estado de transacciones -->
+      <section class="card col-8" aria-labelledby="titulo-historial-clientes">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-historial-clientes" class="card-title">Historial de ingresos por cliente y estado</h2>
+            <p class="card-subtitle">Filtra por cliente o estado de pago y actualiza su avance.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <select id="filter-client" class="form-control" aria-label="Filtrar por cliente" style="width:auto;">
+              <option value="Todos">Todos los clientes</option>
+            </select>
+            <select id="filter-tx-status" class="form-control" aria-label="Filtrar por estado" style="width:auto;">
+              <option value="Todos">Todos los estados</option>
+              <option value="Cobrado">Cobrado</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En revisión">En revisión</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cliente / Servicio</th>
+                <th>Categoría Tributaria</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="freelance-tx-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Funcionalidad 4 (IA): Clasificador inteligente de ingresos -->
+      <section class="card col-4" aria-labelledby="titulo-ia-freelance">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-ia-freelance" class="card-title">
+              Clasificador de Ingresos
+              <span class="ai-badge">IA Asistida</span>
+            </h2>
+            <p class="card-subtitle">Revisa, modifica o rechaza las etiquetas propuestas.</p>
+          </div>
+        </div>
+
+        <div class="ai-panel">
+          <p><strong>Propuestas generadas por IA:</strong> Clasificamos tus abonos según la descripción del servicio.</p>
+          <div id="freelance-ai-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <p>Conecta Pay · Prototipo académico de Interacción Humano-Computador (HCI) · Moneda referencial: Soles (S/)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+conecta-pay/
+├── index.html
+├── independientes.html
+├── accesible.html
+├── css/
+│   └── styles.css
+└── js/
+    └── app.js

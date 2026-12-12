@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Pay | Billetera para Estudiantes Universitarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-segment="estudiantes">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de opciones inclusivas -->
+  <div class="a11y-toolbar" role="region" aria-label="Preferencias visuales">
+    <div class="a11y-container">
+      <span><strong>Perfil activo:</strong> Estudiantes Universitarios (Modo Campus)</span>
+      <div class="a11y-controls">
+        <button type="button" class="btn-a11y" id="toggle-text-size" aria-pressed="false">A+ Texto grande</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado y Navegación Enfocada (30% Azul Marino) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand" aria-label="Conecta Pay Inicio">
+        <div class="brand-logo" aria-hidden="true">CP</div>
+        <div class="brand-text">
+          <h1>Conecta Pay</h1>
+          <span>Finanzas diarias simples y seguras</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar perfil de usuario">
+        <a href="index.html" class="nav-link" aria-current="page">1. Estudiantes</a>
+        <a href="independientes.html" class="nav-link">2. Independientes</a>
+        <a href="accesible.html" class="nav-link">3. Modo Guiado</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <!-- Visibilidad del estado del sistema -->
+    <div class="system-status-bar" role="status" aria-live="polite">
+      <div class="status-indicator">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="system-status-text">Sistema operativo · Prototipo educativo en soles (S/) sin conexión bancaria real</span>
+      </div>
+      <span class="ai-badge" id="ai-global-badge">IA Asistente: Activa</span>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Tarjeta Saldo Universitario -->
+      <section class="card balance-card col-12" aria-labelledby="titulo-saldo">
+        <div class="flex-between">
+          <div>
+            <h2 id="titulo-saldo" class="card-title">Saldo disponible para tu ciclo</h2>
+            <p class="balance-amount" id="student-balance">S/ 480.00</p>
+          </div>
+          <div>
+            <span class="pill pill-paid">Presupuesto semanal: S/ 150.00</span>
+          </div>
+        </div>
+        <div class="balance-meta">
+          <span><strong>Gastado esta semana:</strong> <span id="student-weekly-spent">S/ 92.50</span></span>
+          <span><strong>Por cobrar a amigos:</strong> <span id="student-pending-collect">S/ 36.00</span></span>
+        </div>
+      </section>
+
+      <!-- Funcionalidad 1: División de gastos grupales entre amigos -->
+      <section class="card col-6" aria-labelledby="titulo-division">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-division" class="card-title">Dividir gasto grupal</h2>
+            <p class="card-subtitle">Reparte almuerzos, copias o movilidad en partes iguales.</p>
+          </div>
+        </div>
+
+        <form id="split-expense-form" novalidate>
+          <div class="form-group">
+            <label for="split-concept" class="form-label">Concepto del gasto</label>
+            <input type="text" id="split-concept" class="form-control" placeholder="Ej. Menú universitario o taxi grupal" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="split-amount" class="form-label">Monto total (S/)</label>
+              <input type="number" id="split-amount" class="form-control" min="1" step="0.50" placeholder="45.00" required>
+            </div>
+            <div class="form-group">
+              <label for="split-people" class="form-label">Total de personas (incluyéndote)</label>
+              <input type="number" id="split-people" class="form-control" min="2" max="15" value="3" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="split-friends" class="form-label">Nombres de amigos (separados por coma)</label>
+            <input type="text" id="split-friends" class="form-control" value="Camila, Mateo" required>
+            <span class="form-hint" id="split-preview-text">Cada persona pagará: S/ 0.00</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Calcular y enviar solicitud</button>
+        </form>
+
+        <!-- Lista de cobros grupales -->
+        <div class="mt-2">
+          <h3 class="form-label">Cobros grupales activos</h3>
+          <ul id="split-list" style="list-style: none;"></ul>
+        </div>
+      </section>
+
+      <!-- Funcionalidad 2: Simulación de pagos mediante código QR -->
+      <section class="card col-6" aria-labelledby="titulo-qr">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-qr" class="card-title">Pago rápido con Código QR</h2>
+            <p class="card-subtitle">Paga en cafeterías, librerías o recibe dinero de compañeros.</p>
+          </div>
+        </div>
+
+        <div class="qr-box">
+          <p><strong>Tu QR Personal: @estudiante.upc</strong></p>
+          <div class="qr-code-visual" role="img" aria-label="Código QR simulado de Conecta Pay"></div>
+          <p class="form-hint">Muestra este código para recibir pagos sin compartir tu número.</p>
+        </div>
+
+        <form id="qr-pay-form" class="mt-2" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qr-merchant" class="form-label">Comercio o destino QR</label>
+              <select id="qr-merchant" class="form-control">
+                <option value="Cafetería Central|Alimentación">Cafetería Central (Alimentación)</option>
+                <option value="Copias & Ploteos Campus|Estudios">Copias & Ploteos Campus (Estudios)</option>
+                <option value="Metropolitano / Corredor|Transporte">Metropolitano / Corredor (Transporte)</option>
+                <option value="Cine Club Viernes|Ocio">Cine Club Viernes (Ocio)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="qr-amount" class="form-label">Monto a pagar (S/)</label>
+              <input type="number" id="qr-amount" class="form-control" min="0.50" step="0.50" value="12.50" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary">Simular escaneo y pagar QR</button>
+        </form>
+      </section>
+
+      <!-- Funcionalidad 3: Control de gastos por categorías (Clasificación múltiple) -->
+      <section class="card col-6" aria-labelledby="titulo-categorias">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-categorias" class="card-title">Control de gastos por categoría</h2>
+            <p class="card-subtitle">Visualiza en qué se va tu presupuesto mensual.</p>
+          </div>
+          <div>
+            <label for="filter-student-cat" class="sr-only" style="position:absolute;left:-9999px;">Filtrar categoría</label>
+            <select id="filter-student-cat" class="form-control" aria-label="Filtrar gastos por categoría">
+              <option value="Todas">Todas las categorías</option>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Estudios">Estudios</option>
+              <option value="Ocio">Ocio</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="category-bars-container"></div>
+
+        <!-- Revelación progresiva: historial detallado -->
+        <details class="progressive-box">
+          <summary>Ver últimos movimientos registrados</summary>
+          <div class="table-responsive mt-1">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Categoría</th>
+                  <th>Monto</th>
+                </tr>
+              </thead>
+              <tbody id="student-tx-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- Funcionalidad 4 (IA): Asistente inteligente de gastos -->
+      <section class="card col-6" aria-labelledby="titulo-ia-estudiantes">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-ia-estudiantes" class="card-title">
+              Asistente de Gastos
+              <span class="ai-badge">Sugerencia IA</span>
+            </h2>
+            <p class="card-subtitle">Análisis automático local. Tú mantienes el control total.</p>
+          </div>
+          <button type="button" id="toggle-student-ai" class="btn btn-outline btn-sm" aria-pressed="true">
+            Desactivar IA
+          </button>
+        </div>
+
+        <div id="student-ai-container" class="ai-panel">
+          <p id="student-ai-intro"><strong>Recomendación generada por IA:</strong> Detectamos movimientos recientes que pueden optimizar tu presupuesto semanal.</p>
+          <div id="student-ai-list"></div>
+        </div>
+
+        <div id="student-ai-disabled-msg" class="alert-box alert-warning hidden">
+          La asistencia por IA está desactivada por tu elección. Puedes reactivarla cuando quieras sin afectar tus fondos.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <p>Conecta Pay · Prototipo académico de Interacción Humano-Computador (HCI) · Moneda referencial: Soles (S/)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

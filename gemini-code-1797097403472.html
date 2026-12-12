@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Pay | Modo Guiado y Accesible</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-segment="accesible" class="large-text">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de opciones inclusivas -->
+  <div class="a11y-toolbar" role="region" aria-label="Preferencias visuales">
+    <div class="a11y-container">
+      <span><strong>Perfil activo:</strong> Modo Guiado Paso a Paso (Lectura clara activada)</span>
+      <div class="a11y-controls">
+        <button type="button" class="btn-a11y" id="toggle-text-size" aria-pressed="true">A+ Texto grande</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado y Navegación Enfocada -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand" aria-label="Conecta Pay Inicio">
+        <div class="brand-logo" aria-hidden="true">CP</div>
+        <div class="brand-text">
+          <h1>Conecta Pay</h1>
+          <span>Tu dinero seguro, paso a paso</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar perfil de usuario">
+        <a href="index.html" class="nav-link">1. Estudiantes</a>
+        <a href="independientes.html" class="nav-link">2. Independientes</a>
+        <a href="accesible.html" class="nav-link" aria-current="page">3. Modo Guiado</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="system-status-bar" role="status" aria-live="polite">
+      <div class="status-indicator">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="system-status-text">Modo protegido: Ningún envío se realiza sin tu confirmación final.</span>
+      </div>
+      <span class="ai-badge">Asistente por Voz IA</span>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Saldo Claro -->
+      <section class="card balance-card col-12" aria-labelledby="titulo-saldo-simple">
+        <h2 id="titulo-saldo-simple" class="card-title">Dinero que tienes disponible hoy</h2>
+        <p class="balance-amount" id="accessible-balance">S/ 1,250.00</p>
+        <p>Tu cuenta está protegida. No compartas claves por teléfono ni mensajes.</p>
+      </section>
+
+      <!-- Funcionalidad 1 y 4 (IA): Asistente mediante comandos de voz simulados -->
+      <section class="card col-6" aria-labelledby="titulo-voz-ia">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-voz-ia" class="card-title">
+              Asistente por Voz
+              <span class="ai-badge">IA Guiada</span>
+            </h2>
+            <p class="card-subtitle">Elige una frase de ejemplo o escribe lo que deseas hacer.</p>
+          </div>
+        </div>
+
+        <div class="ai-panel">
+          <p><strong>Comandos rápidos simulados (haz clic para probar):</strong></p>
+          <div class="ai-actions">
+            <button type="button" class="btn btn-outline btn-sm voice-preset" data-command="Enviar 50 soles a mi hija Ana">
+              "Enviar 50 soles a mi hija Ana"
+            </button>
+            <button type="button" class="btn btn-outline btn-sm voice-preset" data-command="Enviar 120 soles a Carlos Pérez">
+              "Enviar 120 soles a Carlos Pérez"
+            </button>
+          </div>
+
+          <div class="form-group mt-2">
+            <label for="voice-command-input" class="form-label">O escribe tu instrucción con palabras simples:</label>
+            <input type="text" id="voice-command-input" class="form-control" placeholder="Ej. Enviar 40 soles a Ana">
+          </div>
+          <button type="button" id="btn-process-voice" class="btn btn-secondary btn-lg" style="width:100%;">
+            Interpretar instrucción por voz
+          </button>
+
+          <!-- Resultado interpretable por la IA con opción de corregir, cancelar y confirmar -->
+          <div id="voice-ai-result" class="ai-suggestion-item hidden" aria-live="polite">
+            <p><span class="ai-badge">Interpretación de IA</span></p>
+            <p id="voice-interpretation-text" class="mt-1"></p>
+            <div class="ai-actions">
+              <button type="button" id="btn-voice-confirm" class="btn btn-primary">Sí, pasar a confirmar</button>
+              <button type="button" id="btn-voice-edit" class="btn btn-outline">Corregir datos</button>
+              <button type="button" id="btn-voice-cancel" class="btn btn-danger-outline">Cancelar todo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funcionalidad 2 y 3: Transferencias guiadas paso a paso + Alertas de seguridad -->
+      <section class="card col-6" aria-labelledby="titulo-transferencia-guiada">
+        <div class="card-header">
+          <div>
+            <h2 id="titulo-transferencia-guiada" class="card-title">Enviar dinero paso a paso</h2>
+            <p class="card-subtitle">Sigue los 3 pasos con calma. Puedes retroceder en cualquier momento.</p>
+          </div>
+        </div>
+
+        <!-- Indicador de pasos -->
+        <div class="stepper" aria-label="Progreso de envío">
+          <div class="step-item active" id="step-badge-1">Paso 1: ¿A quién?</div>
+          <div class="step-item" id="step-badge-2">Paso 2: ¿Cuánto?</div>
+          <div class="step-item" id="step-badge-3">Paso 3: Revisar</div>
+        </div>
+
+        <!-- Paso 1 -->
+        <div id="wizard-step-1">
+          <div class="form-group">
+            <label for="guided-recipient" class="form-label">Paso 1: Elige un contacto conocido o escribe su nombre</label>
+            <select id="guided-recipient" class="form-control">
+              <option value="Ana Torres (Hija)">Ana Torres (Hija - Contacto frecuente)</option>
+              <option value="Carlos Pérez (Sobrino)">Carlos Pérez (Sobrino - Contacto frecuente)</option>
+              <option value="Farmacia Salud Total">Farmacia Salud Total (Comercio verificado)</option>
+              <option value="Otro destinatario nuevo">Otro destinatario nuevo</option>
+            </select>
+          </div>
+          <div id="new-recipient-alert" class="alert-box alert-warning hidden">
+            <strong>Alerta de seguridad:</strong> Estás eligiendo un contacto nuevo. Asegúrate de conocer personalmente a quien recibirá el dinero.
+          </div>
+          <button type="button" id="btn-to-step-2" class="btn btn-primary btn-lg" style="width:100%;">Continuar al Paso 2</button>
+        </div>
+
+        <!-- Paso 2 -->
+        <div id="wizard-step-2" class="hidden">
+          <div class="form-group">
+            <label for="guided-amount" class="form-label">Paso 2: Escribe el monto en soles (S/)</label>
+            <input type="number" id="guided-amount" class="form-control" min="1" max="1250" value="50" required>
+            <span class="form-hint">Ejemplo: escribe 50 para cincuenta soles.</span>
+          </div>
+          <div id="high-amount-alert" class="alert-box alert-warning hidden">
+            <strong>Aviso de seguridad:</strong> Vas a enviar más de S/ 300.00. Verifica que el monto sea el que realmente deseas enviar.
+          </div>
+          <div class="flex-between">
+            <button type="button" id="btn-back-step-1" class="btn btn-outline btn-lg">Volver al Paso 1</button>
+            <button type="button" id="btn-to-step-3" class="btn btn-primary btn-lg">Continuar al Paso 3</button>
+          </div>
+        </div>
+
+        <!-- Paso 3: Confirmación de seguridad -->
+        <div id="wizard-step-3" class="hidden">
+          <div class="alert-box alert-warning">
+            <strong>Revisión final de seguridad:</strong> Lee con atención antes de confirmar.
+            <p class="mt-1" id="guided-summary-text"></p>
+          </div>
+          <div class="flex-between">
+            <button type="button" id="btn-back-step-2" class="btn btn-outline btn-lg">Corregir monto</button>
+            <button type="button" id="btn-confirm-guided" class="btn btn-primary btn-lg">Confirmar y enviar ahora</button>
+          </div>
+        </div>
+
+        <!-- Comprobante claro -->
+        <div id="guided-receipt" class="alert-box alert-success hidden mt-2" role="alert"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <p>Conecta Pay · Prototipo académico de Interacción Humano-Computador (HCI) · Moneda referencial: Soles (S/)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
